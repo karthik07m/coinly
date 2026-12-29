@@ -3,17 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coinly: private budget and expense tracker</title>
-<meta name="description" content="Coinly is a private, offline-first budget and expense tracker for Android. Track spending, set budgets and keep your data on your own device.">
+<title>Coinly: Private Budget &amp; Expense Tracker, Android &amp; Web</title>
+<meta name="description" content="Free budget and expense tracker with no ads and no bank login. Track spending, budgets, loans and savings goals on Android or in your browser.">
 <meta name="theme-color" content="#0f1115">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<!-- Google Search Console verification tag goes here -->
+<link rel="canonical" href="https://coinlybudget.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coinly">
+<meta property="og:url" content="https://coinlybudget.com/">
+<meta property="og:title" content="Coinly: private budget and expense tracker">
+<meta property="og:description" content="Track spending, budgets, loans and savings goals. No ads, no bank login. On Android and in your browser.">
+<meta property="og:image" content="https://coinlybudget.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coinly, a private budget and expense tracker for Android and the web">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"Coinly","alternateName":["Coinly Budget","coinlybudget.com"],"url":"https://coinlybudget.com/"},
+ {"@type":"SoftwareApplication","name":"Coinly","url":"https://coinlybudget.com/","image":"https://coinlybudget.com/assets/icon-512.png",
+  "description":"Private budget and expense tracker for Android and the web.",
+  "applicationCategory":"FinanceApplication","operatingSystem":"Android, Web",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "sameAs":["https://play.google.com/store/apps/details?id=com.budget.coinly"]}
+]}
+</script>
 <style>
   :root {
     --bg:#0f1115; --surface:#181b21; --surface-2:#20242c; --line:#2a2e36;
-    --fg:#ffffff; --muted:#a1a1aa; --dim:#71717a;
+    --fg:#ffffff; --muted:#a1a1aa; --dim:#8e8e99;
     --green:#2ecc71; --green-deep:#1f9d57; --gold:#ffd700; --red:#ff6b6b;
   }
   * { box-sizing:border-box; }
@@ -87,13 +107,21 @@
   .checks li b { color:var(--fg); font-weight:650; }
   .checks svg { width:22px; height:22px; color:var(--green); flex:none; margin-top:2px; }
 
+  .faq { max-width:720px; margin-top:24px; }
+  .faq details { border-bottom:1px solid var(--line); }
+  .faq summary { cursor:pointer; padding:16px 0; font-weight:650; font-size:1.05rem; }
+  .faq summary:hover { color:var(--green); }
+  .faq p { margin:0 0 18px; color:var(--muted); }
+  .faq p a { color:var(--green); }
+  a:focus-visible, summary:focus-visible { outline:3px solid var(--green); outline-offset:3px; border-radius:6px; }
+
   .cta { text-align:center; }
   .cta .btn { display:inline-flex; align-items:center; gap:12px; margin-top:8px; padding:16px 26px; border-radius:16px; background:var(--green); color:#07210f; font-weight:750; font-size:1.1rem; text-decoration:none; }
   .cta .btn:hover { background:#3ddc80; }
   .cta .btn svg { width:22px; height:22px; }
 
   footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--dim); font-size:.92rem; display:flex; flex-wrap:wrap; gap:14px 26px; justify-content:space-between; }
-  footer nav a { color:var(--muted); text-decoration:none; margin-right:22px; }
+  footer nav a { color:var(--muted); text-decoration:none; margin-right:22px; display:inline-block; padding:6px 0; }
   footer nav a:hover { color:var(--green); }
 
   @media (max-width:860px) {
@@ -112,8 +140,9 @@
     <a class="brand" href="./"><img src="assets/icon.png" alt="" width="44" height="44"><span>Coinly</span></a>
     <nav class="toplinks" aria-label="Site">
       <a href="#features">Features</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="sync.html">Phone and web</a>
+      <a href="#questions">Questions</a>
+      <a href="app/">Open web app</a>
     </nav>
   </header>
 
@@ -121,15 +150,14 @@
     <div class="hero">
       <div>
         <h1>Your money,<br><span class="typed" id="typed">finally sorted.</span><span class="cursor" aria-hidden="true"></span></h1>
-        <p class="sub">A private budget and expense tracker for Android. Your records stay on your phone.</p>
+        <p class="sub">A private budget and expense tracker for Android and the web. No ads, no bank login.</p>
         <ul class="actions">
           <li><a class="primary" href="https://play.google.com/store/apps/details?id=com.budget.coinly">
             <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span>
             Get it on Google Play</a></li>
-          <li><a href="#features"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Features</a></li>
-          <li><a href="privacy.html"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Privacy Policy</a></li>
-          <li><a href="terms.html"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>Terms of Service</a></li>
-          <li><a href="mailto:support@coinlybudget.com"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Contact</a></li>
+          <li><a href="app/"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Open in your browser</a></li>
+          <li><a href="#features"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>See the features</a></li>
+          <li><a href="sync.html"><span class="ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></span>Phone and web together</a></li>
         </ul>
       </div>
 
@@ -158,14 +186,14 @@
 
     <section id="features">
       <h2>Everything you need to stay on budget</h2>
-      <p class="lede">Record a transaction in seconds, see where your money goes, and plan ahead, without handing your finances to a server.</p>
+      <p class="lede">Record a transaction in seconds, see where your money goes, and plan ahead, without connecting your bank.</p>
       <div class="grid">
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Multiple accounts</h3><p>Cash, bank accounts and credit cards, with transfers between them and live balances.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Budgets and charts</h3><p>Monthly and category budgets, spending pace, and charts that show where it all went.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><h3>AI assistant</h3><p>Type "coffee 150" or "how's my budget?" and get a draft or an answer. You review before anything is saved.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Bills and recurring</h3><p>Recurring payments and income, with reminders before bills are due.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Debts and goals</h3><p>Track money you owe and are owed, and save toward goals with progress you can see.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 9h8M8 12h8M8 15h5"/></svg></div><h3>Receipt scanning</h3><p>Snap a receipt and Coinly reads it on your device to fill in the details.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 9h8M8 12h8M8 15h5"/></svg></div><h3>Receipt scanning</h3><p>Snap a receipt on Android and Coinly reads it on your phone to fill in the details.</p></div>
       </div>
     </section>
 
@@ -173,26 +201,40 @@
       <div class="promise">
         <div>
           <h2>Your data stays yours</h2>
-          <p class="lede" style="margin-bottom:0">Coinly is built offline-first. Nothing leaves your phone unless you choose a cloud feature. <a href="privacy.html" style="color:var(--green)">Read the Privacy Policy</a>.</p>
+          <p class="lede" style="margin-bottom:0">Coinly keeps your records on your own device. Nothing leaves it unless you choose a cloud feature, such as Cloud Sync, Drive backup or the AI assistant. <a href="privacy.html" style="color:var(--green)">Read the Privacy Policy</a>.</p>
         </div>
         <ul class="checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Stored on your device.</b> Your transactions live in the app, not on our servers.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Stored on your device.</b> A copy goes to our cloud only if you turn on Cloud Sync.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No ads, no analytics.</b> Nothing tracks what you do in the app.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Backups in your own Drive.</b> Optional, and Coinly can only see the files it creates.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>App lock.</b> Protect Coinly with your fingerprint, face or passcode.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Backups in your own Drive.</b> Optional on Android, and Coinly can only see the files it creates.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>App lock.</b> On your phone, protect Coinly with your fingerprint, face or passcode.</span></li>
         </ul>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        <details><summary>Is Coinly free?</summary><p>Yes. Coinly is free on Android and in your browser, and it shows no ads.</p></details>
+        <details><summary>Do I have to connect my bank account?</summary><p>No. Coinly never asks for your bank login. You add transactions yourself, by typing, by scanning a receipt on Android, or by importing a CSV or Excel file.</p></details>
+        <details><summary>Do I need an account to use it?</summary><p>No. You can start right away and your records stay on your device. You only sign in with Google if you want Cloud Sync or a Google Drive backup.</p></details>
+        <details><summary>Can I use Coinly on my computer?</summary><p>Yes. Open <a href="app/">coinlybudget.com/app</a> in your browser. There is nothing to install. <a href="sync.html">See how the phone and web apps work together</a>.</p></details>
+        <details><summary>Does it work offline?</summary><p>On Android, yes. Adding transactions, budgets and charts all work without a connection. The AI assistant, Drive backup and Cloud Sync need the internet.</p></details>
+        <details><summary>Can I get my data out?</summary><p>Yes. Export your transactions to CSV or Excel whenever you like.</p></details>
       </div>
     </section>
 
     <section class="cta">
       <h2>Start tracking in a minute</h2>
-      <p class="lede" style="margin:0 auto 20px">Free on Android.</p>
+      <p class="lede" style="margin:0 auto 20px">Free on Android and in your browser.</p>
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.budget.coinly"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Get it on Google Play</a>
+      <p style="margin:18px 0 0"><a href="app/" style="color:var(--green)">Or open Coinly in your browser</a></p>
     </section>
   </main>
 
   <footer>
     <nav aria-label="Legal">
+      <a href="sync.html">Phone and web</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
       <a href="mailto:support@coinlybudget.com">Contact</a>
