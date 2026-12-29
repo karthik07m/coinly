@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coinly: Private Budget &amp; Expense Tracker, Android &amp; Web</title>
-<meta name="description" content="Free budget and expense tracker with no ads and no bank login. Track spending, budgets, loans and savings goals on Android or in your browser.">
+<title>Coinly: Free Budget Tracker and Expense Tracker App</title>
+<meta name="description" content="Coinly is a free budget tracker with no ads and no bank login. Track spending, budgets, loans and savings goals on Android or in your browser.">
 <meta name="theme-color" content="#0f1115">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","name":"Coinly","alternateName":["Coinly Budget","coinlybudget.com"],"url":"https://coinlybudget.com/"},
- {"@type":"SoftwareApplication","name":"Coinly","url":"https://coinlybudget.com/","image":"https://coinlybudget.com/assets/icon-512.png",
+ {"@type":"SoftwareApplication","name":"Coinly","url":"https://coinlybudget.com/","image":"https://coinlybudget.com/assets/icon-512.png","screenshot":["https://coinlybudget.com/assets/screen-home.webp","https://coinlybudget.com/assets/screen-transactions.webp","https://coinlybudget.com/assets/screen-budget.webp","https://coinlybudget.com/assets/screen-charts.webp"],
   "description":"Private budget and expense tracker for Android and the web.",
   "applicationCategory":"FinanceApplication","operatingSystem":"Android, Web",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
@@ -68,27 +68,16 @@
   .actions .ico.soft { background:var(--surface-2); color:var(--green); }
   .actions svg { width:22px; height:22px; }
 
-  /* Phone mockup (sample data) */
-  .phone { justify-self:center; width:290px; border-radius:40px; padding:12px; background:#05060a; border:1px solid var(--line); box-shadow:0 30px 80px rgba(46,204,113,.18), 0 10px 30px rgba(0,0,0,.6); }
-  .screen { border-radius:30px; background:var(--bg); padding:22px 16px 18px; }
-  .screen .hello { color:var(--dim); font-size:.72rem; }
-  .screen .title { font-weight:800; font-size:1.05rem; margin:2px 0 14px; }
-  .balance { background:linear-gradient(145deg,#1d3b2a,#16241d); border-radius:20px; padding:16px; }
-  .balance .l { color:#9fd9b6; font-size:.7rem; }
-  .balance .v { font-size:1.7rem; font-weight:850; letter-spacing:-.02em; margin:2px 0 12px; }
-  .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .pill { background:rgba(0,0,0,.25); border-radius:12px; padding:8px 10px; }
-  .pill small { display:block; color:#9fb7a8; font-size:.62rem; }
-  .pill b { font-size:.85rem; }
-  .bars { display:flex; align-items:flex-end; gap:7px; height:74px; margin:16px 4px 6px; }
-  .bars i { flex:1; border-radius:6px 6px 3px 3px; background:var(--surface-2); }
-  .bars i.on { background:var(--green); }
-  .row { display:flex; justify-content:space-between; align-items:center; padding:9px 4px; border-top:1px solid var(--line); font-size:.78rem; }
-  .row .n { display:flex; align-items:center; gap:8px; }
-  .dot { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:.8rem; background:var(--surface-2); }
-  .row .neg { color:var(--red); font-weight:700; }
-  .row .pos { color:var(--green); font-weight:700; }
-  .sample { text-align:center; color:var(--dim); font-size:.7rem; margin-top:10px; }
+  /* Phone frames around real screenshots (demo data) */
+  .phone { display:block; width:290px; max-width:100%; border-radius:40px; padding:12px; background:#05060a; border:1px solid var(--line); }
+  .phone img { display:block; width:100%; height:auto; border-radius:29px; }
+  .hero .phone { margin:0 auto; box-shadow:0 30px 80px rgba(46,204,113,.18), 0 10px 30px rgba(0,0,0,.6); }
+  .sample { text-align:center; color:var(--dim); font-size:.8rem; margin:12px 0 0; }
+  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin:0 0 48px; }
+  .shots figure { margin:0; }
+  .shots .phone { margin:0 auto; }
+  .shots figcaption { max-width:290px; margin:16px auto 0; text-align:center; color:var(--muted); font-size:.96rem; }
+  .shots b { display:block; color:var(--fg); font-size:1.08rem; }
 
   /* Sections */
   section { padding:64px 0; border-top:1px solid var(--line); }
@@ -99,6 +88,7 @@
   .card .ico { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:rgba(46,204,113,.12); color:var(--green); margin-bottom:14px; }
   .card .ico svg { width:22px; height:22px; }
   .card h3 { margin:0 0 6px; font-size:1.08rem; }
+  a.card { text-decoration:none; } a.card:hover { border-color:var(--green); }
   .card p { margin:0; color:var(--muted); font-size:.96rem; }
 
   .promise { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
@@ -129,6 +119,9 @@
     .hero { padding-top:24px; }
     .grid { grid-template-columns:1fr 1fr; }
     .toplinks { display:none; }
+    /* Swipe through the screenshots instead of stacking three tall phones */
+    .shots { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(72vw,290px); gap:20px; overflow-x:auto; scroll-snap-type:x proximity; margin:0 -24px 40px; padding:0 24px 12px; }
+    .shots figure { scroll-snap-align:center; }
   }
   @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
   @media (prefers-reduced-motion:reduce) { .cursor { animation:none; } html { scroll-behavior:auto; } .actions a:hover { transform:none; } }
@@ -150,7 +143,7 @@
     <div class="hero">
       <div>
         <h1>Your money,<br><span class="typed" id="typed">finally sorted.</span><span class="cursor" aria-hidden="true"></span></h1>
-        <p class="sub">A private budget and expense tracker for Android and the web. No ads, no bank login.</p>
+        <p class="sub">Coinly is a free budget tracker for Android and the web. No ads, no bank login.</p>
         <ul class="actions">
           <li><a class="primary" href="https://play.google.com/store/apps/details?id=com.budget.coinly">
             <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span>
@@ -162,31 +155,19 @@
       </div>
 
       <div>
-        <div class="phone" role="img" aria-label="Illustration of the Coinly home screen with sample data">
-          <div class="screen" aria-hidden="true">
-            <div class="hello">September</div>
-            <div class="title">Your overview</div>
-            <div class="balance">
-              <div class="l">Total balance</div>
-              <div class="v">₹42,380</div>
-              <div class="pair">
-                <div class="pill"><small>Income</small><b>₹65,000</b></div>
-                <div class="pill"><small>Expenses</small><b>₹22,620</b></div>
-              </div>
-            </div>
-            <div class="bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:45%"></i><i class="on" style="height:88%"></i><i style="height:54%"></i><i style="height:30%"></i><i style="height:70%"></i></div>
-            <div class="row"><span class="n"><span class="dot">🍜</span>Lunch</span><span class="neg">-₹240</span></div>
-            <div class="row"><span class="n"><span class="dot">🚇</span>Metro recharge</span><span class="neg">-₹400</span></div>
-            <div class="row"><span class="n"><span class="dot">💼</span>Salary</span><span class="pos">+₹65,000</span></div>
-          </div>
-        </div>
-        <p class="sample">Illustration with sample data</p>
+        <span class="phone"><img src="assets/screen-home.webp" width="640" height="1422" alt="Coinly home screen on Android: $1,358.93 left this month, income, expenses, account balances and the monthly budget"></span>
+        <p class="sample">Screenshot of the Android app, with sample data</p>
       </div>
     </div>
 
     <section id="features">
       <h2>Everything you need to stay on budget</h2>
       <p class="lede">Record a transaction in seconds, see where your money goes, and plan ahead, without connecting your bank.</p>
+      <div class="shots" tabindex="0" role="group" aria-label="Screenshots of the Android app">
+        <figure><span class="phone"><img src="assets/screen-transactions.webp" width="640" height="1422" loading="lazy" alt="Transactions screen: December spending listed by day, with category and account"></span><figcaption><b>Every transaction, day by day</b>See the month's total at the top, then what you spent and where.</figcaption></figure>
+        <figure><span class="phone"><img src="assets/screen-budget.webp" width="640" height="1422" loading="lazy" alt="Monthly Budget screen: $308.93 left of $2,550, with progress for each category"></span><figcaption><b>Know what's left to spend</b>A budget for the month and one for each category.</figcaption></figure>
+        <figure><span class="phone"><img src="assets/screen-charts.webp" width="640" height="1422" loading="lazy" alt="Charts screen: monthly insights and a pie chart of spending by category"></span><figcaption><b>See where it went</b>Tap any slice to open the transactions behind it.</figcaption></figure>
+      </div>
       <div class="grid">
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Multiple accounts</h3><p>Cash, bank accounts and credit cards, with transfers between them and live balances.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Budgets and charts</h3><p>Monthly and category budgets, spending pace, and charts that show where it all went.</p></div>
@@ -220,7 +201,16 @@
         <details><summary>Do I need an account to use it?</summary><p>No. You can start right away and your records stay on your device. You only sign in with Google if you want Cloud Sync or a Google Drive backup.</p></details>
         <details><summary>Can I use Coinly on my computer?</summary><p>Yes. Open <a href="app/">coinlybudget.com/app</a> in your browser. There is nothing to install. <a href="sync.html">See how the phone and web apps work together</a>.</p></details>
         <details><summary>Does it work offline?</summary><p>On Android, yes. Adding transactions, budgets and charts all work without a connection. The AI assistant, Drive backup and Cloud Sync need the internet.</p></details>
-        <details><summary>Can I get my data out?</summary><p>Yes. Export your transactions to CSV or Excel whenever you like.</p></details>
+        <details><summary>Can I get my data out?</summary><p>Yes. Export your transactions to Excel whenever you like.</p></details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Budgeting guides</h2>
+      <div class="grid" style="margin-top:28px">
+        <a class="card" href="budget-calculator.html"><h3>50/30/20 budget calculator</h3><p>Enter your pay and see how much to spend on needs, wants and savings.</p></a>
+        <a class="card" href="online-budget-tracker.html"><h3>Online budget tracker</h3><p>Keep a budget in your browser, without signing up for anything.</p></a>
+        <a class="card" href="budget-app-no-bank-login.html"><h3>Budgeting without a bank login</h3><p>How it works when you add spending yourself, and who it suits.</p></a>
       </div>
     </section>
 
